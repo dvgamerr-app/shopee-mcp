@@ -4,7 +4,7 @@ import { shopeeCapture, shopeeUrl } from '../api/client.js';
 import { BASE_URL, CURRENCY } from '../browser/session.js';
 import { cache } from '../utils/cache.js';
 import { withErrorHandling } from '../utils/errors.js';
-import { formatPrice } from '../utils/price.js';
+import { formatPrice, formatCount } from '../utils/price.js';
 import type { SearchItemsResponse, SearchItem, ItemBasic, SearchResult } from '../api/types.js';
 
 /** Normalise a legacy `item_basic` card. */
@@ -128,7 +128,7 @@ export function formatResultList(items: SearchResult[], opts: ResultListOptions)
 
   const lines: string[] = [
     opts.title,
-    `📊 ${totalCount.toLocaleString('id-ID')} total products | Page ${page}${totalPages > 1 ? `/${totalPages}` : ''}`,
+    `📊 ${formatCount(totalCount)} total products | Page ${page}${totalPages > 1 ? `/${totalPages}` : ''}`,
     ``,
   ];
 
@@ -136,11 +136,7 @@ export function formatResultList(items: SearchResult[], opts: ResultListOptions)
     const rank = (page - 1) * limit + i + 1;
     const rating = r.ratingStar ? `⭐ ${r.ratingStar.toFixed(1)}` : '⭐ N/A';
     // Newer cards give a pre-formatted string ("20k+ sold"); older ones a raw count.
-    const soldLabel = r.soldText
-      ? r.soldText
-      : r.sold
-        ? `${r.sold.toLocaleString('id-ID')} sold`
-        : '';
+    const soldLabel = r.soldText ? r.soldText : r.sold ? `${formatCount(r.sold)} sold` : '';
     const soldText = soldLabel ? ` | 📦 ${soldLabel}` : '';
     const official = r.isOfficialShop ? ' [Shopee Mall]' : '';
     const url = `${BASE_URL}/product/${r.shopid}/${r.itemid}`;
@@ -175,7 +171,7 @@ export interface SearchFilters {
   maxPrice?: number;
   /** Minimum star rating, 1-5. */
   minRating?: number;
-  /** Seller location as Shopee lists it under "Shipped From", e.g. "DKI Jakarta". */
+  /** Seller location as Shopee lists it under "Shipped From", e.g. "จังหวัดกรุงเทพมหานคร". */
   location?: string;
   officialMallOnly?: boolean;
 }
@@ -226,7 +222,7 @@ export function registerSearchTools(server: McpServer): void {
         .number()
         .min(0)
         .optional()
-        .describe('Minimum price in whole currency units, e.g. 200000 for Rp200.000'),
+        .describe('Minimum price in whole currency units, e.g. 200 for ฿200'),
       maxPrice: z.number().min(0).optional().describe('Maximum price in whole currency units'),
       minRating: z
         .number()
@@ -238,7 +234,9 @@ export function registerSearchTools(server: McpServer): void {
       location: z
         .string()
         .optional()
-        .describe('Seller location as Shopee names it, e.g. "DKI Jakarta", "Jawa Barat"'),
+        .describe(
+          'Seller location exactly as Shopee names it under "Shipped From" on this region’s site, e.g. "จังหวัดกรุงเทพมหานคร" on shopee.co.th',
+        ),
       officialMallOnly: z
         .boolean()
         .optional()

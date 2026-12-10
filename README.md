@@ -190,16 +190,16 @@ More clients (Claude Code CLI, Hermes, Cursor and others) are in [docs/CONFIGURA
 
 All optional — see `.env.example`. Set them in the `"env"` block of your MCP client config, or in a `.env` file in the directory the server starts in.
 
-| Variable               | Default                        | Purpose                                                         |
-| ---------------------- | ------------------------------ | --------------------------------------------------------------- |
-| `SHOPEE_DOMAIN`        | `shopee.co.id`                 | Regional Shopee domain (`.co.id`, `.com.my`, `.sg`, `.tw`).     |
-| `SHOPEE_LOCALE`        | _derived from domain_          | Browser locale override.                                        |
-| `SHOPEE_TIMEZONE`      | _derived from domain_          | Browser timezone override.                                      |
-| `SHOPEE_PROFILE_DIR`   | `~/.shopee-mcp/chrome-profile` | Where the saved login lives.                                    |
-| `SHOPEE_HEADLESS`      | `false`                        | Keep `false` — headless is detected.                            |
-| `SHOPEE_ACCOUNT_TOOLS` | `auto`                         | `auto`: account tools while logged in. `off`: always read-only. |
-| `CACHE_TTL_MS`         | `30000`                        | In-memory cache lifetime.                                       |
-| `DEBUG`                | `false`                        | Log startup/debug info to stderr.                               |
+| Variable               | Default                        | Purpose                                                               |
+| ---------------------- | ------------------------------ | --------------------------------------------------------------------- |
+| `SHOPEE_DOMAIN`        | `shopee.co.th`                 | Regional Shopee domain (`.co.th`, `.co.id`, `.com.my`, `.sg`, `.tw`). |
+| `SHOPEE_LOCALE`        | _derived from domain_          | Browser locale override.                                              |
+| `SHOPEE_TIMEZONE`      | _derived from domain_          | Browser timezone override.                                            |
+| `SHOPEE_PROFILE_DIR`   | `~/.shopee-mcp/chrome-profile` | Where the saved login lives.                                          |
+| `SHOPEE_HEADLESS`      | `false`                        | Keep `false` — headless is detected.                                  |
+| `SHOPEE_ACCOUNT_TOOLS` | `auto`                         | `auto`: account tools while logged in. `off`: always read-only.       |
+| `CACHE_TTL_MS`         | `30000`                        | In-memory cache lifetime.                                             |
+| `DEBUG`                | `false`                        | Log startup/debug info to stderr.                                     |
 
 Tool timings and client timeouts: see [docs/CONFIGURATION.md](./docs/CONFIGURATION.md#tools-and-request-timeouts).
 
@@ -232,7 +232,7 @@ More detail: **[docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md)**.
 - **Login required.** Shopee blocks anonymous browsing: with no session, `get_shop_info` still works and every other tool returns a friendly "run `shopee-mcp login`" prompt.
 - **Anti-bot is a moving target.** The Apostate browser can go stale as Shopee updates detection; newer shopee-mcp releases pick up newer Apostate builds.
 - Respect Shopee's Terms of Service. This is for personal market exploration, not scraping at scale.
-- **Regions.** Indonesia is the most tested; Malaysia, Singapore and Taiwan get the matching locale, timezone and currency automatically.
+- **Regions.** Thailand (`shopee.co.th`) is the default. Indonesia, Malaysia, Singapore and Taiwan get the matching locale, timezone and currency when you set `SHOPEE_DOMAIN`. The account action tools (like, follow, voucher claim, cart) find Shopee's buttons by their English, Indonesian or Chinese labels, so on a Thai-language page they refuse instead of clicking.
 
 ## Contributing & security
 

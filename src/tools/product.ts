@@ -4,7 +4,7 @@ import { shopeeCapture, shopeeUrl } from '../api/client.js';
 import { BASE_URL, CURRENCY } from '../browser/session.js';
 import { cache } from '../utils/cache.js';
 import { withErrorHandling, truncate } from '../utils/errors.js';
-import { formatPrice } from '../utils/price.js';
+import { formatPrice, formatCount } from '../utils/price.js';
 import type {
   PdpResponse,
   PdpPriceValue,
@@ -93,9 +93,7 @@ export function sellerLines(shop: PdpShop | null | undefined): string[] {
   const stats = [
     shop.rating_star ? `⭐ ${shop.rating_star.toFixed(1)}` : '',
     shop.response_rate !== undefined ? `💬 ${shop.response_rate}% response` : '',
-    shop.follower_count !== undefined
-      ? `👥 ${shop.follower_count.toLocaleString('id-ID')} followers`
-      : '',
+    shop.follower_count !== undefined ? `👥 ${formatCount(shop.follower_count)} followers` : '',
   ].filter(Boolean);
   return [
     `  🏪 ${shop.name}${badges.length ? ` [${badges.join(', ')}]` : ''} — Shop ID \`${shop.shopid}\``,
@@ -120,7 +118,7 @@ export function registerProductTools(server: McpServer): void {
         .string()
         .url()
         .optional()
-        .describe('Full product URL, e.g. https://shopee.co.id/product/78730497/47060432055'),
+        .describe('Full product URL, e.g. https://shopee.co.th/product/78730497/47060432055'),
     },
     { readOnlyHint: true, idempotentHint: true, openWorldHint: true },
     async ({ shopId, itemId, url }) => {
@@ -187,16 +185,14 @@ export function registerProductTools(server: McpServer): void {
           `💰 **Price:** ${price}${before ? ` ~~${priceText(before, currency)}~~ (-${discountPct}%)` : ''}`,
           '',
           `📊 **Stats:**`,
-          `  ⭐ Rating: ${rating ? rating.toFixed(2) : 'N/A'}${ratingCount ? ` (${ratingCount.toLocaleString('id-ID')} reviews)` : ''}`,
+          `  ⭐ Rating: ${rating ? rating.toFixed(2) : 'N/A'}${ratingCount ? ` (${formatCount(ratingCount)} reviews)` : ''}`,
           soldText ? `  ✅ Sold: ${soldText}` : '',
           '',
           `📋 **Details:**`,
           item.brand ? `  🏷 Brand: ${item.brand}` : '',
           `  🆕 Condition: ${conditionLabel}`,
           breadcrumb ? `  🗂 Category: ${breadcrumb}` : '',
-          stock !== undefined && stock !== null
-            ? `  📦 Stock: ${stock.toLocaleString('id-ID')}`
-            : '',
+          stock !== undefined && stock !== null ? `  📦 Stock: ${formatCount(stock)}` : '',
           item.is_free_shipping ? `  🚚 Free shipping` : '',
           `  📍 Location: ${item.shop_location || 'N/A'}`,
           `  🆔 Item ID: \`${item.item_id}\` | Shop ID: \`${item.shop_id}\``,

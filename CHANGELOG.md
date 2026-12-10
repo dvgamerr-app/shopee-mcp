@@ -12,8 +12,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 - **Runtime: Node.js → [Bun](https://bun.sh/) 1.2+.** The server and login run on Bun only, straight from the TypeScript in `src/` (no build step, no `build/` in the package). Install with `bun add -g @dvgamerr-app/shopee-mcp` or run `bunx @dvgamerr-app/shopee-mcp`; MCP configs that ran `node …/build/index.js` must now run `bun …/src/index.ts`. `.env` is loaded by Bun itself (`dotenv` removed), tests use `bun test`, and the lockfile is `bun.lock`.
 - **Package and repository moved to `dvgamerr-app`.** The package is now `@dvgamerr-app/shopee-mcp` at [dvgamerr-app/shopee-mcp](https://github.com/dvgamerr-app/shopee-mcp), forked from [bintangtimurlangit/shopee-mcp](https://github.com/bintangtimurlangit/shopee-mcp), where releases up to 0.3.0 and their tags remain.
 
+- **Default region is Thailand.** `SHOPEE_DOMAIN` now defaults to `shopee.co.th` (locale `th-TH`, timezone `Asia/Bangkok`), which is also the fallback for unknown domains. Set `SHOPEE_DOMAIN=shopee.co.id` to keep the old default. Counts such as sold, followers and ratings now use the region's digit grouping instead of always the Indonesian one.
+
 ### Added
 
+- **Thailand (`.th`).** Prices in baht (`฿1,299`, or `฿12.50` when there are satang).
 - **Standalone executables.** `bun run build` compiles the server and login into one file with `bun build --compile` (`shopee-mcp` serves, `shopee-mcp login` signs in), for Windows x64, Linux x64/arm64 and macOS arm64. Releases attach them, so a machine needs neither Bun nor Node.js. `shopee-mcp login` also works from the npm install.
 
 ## [0.3.0] - 2026-09-29

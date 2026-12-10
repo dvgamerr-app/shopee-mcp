@@ -12,7 +12,7 @@ All optional. Set them in your MCP client's **`env`** block, or copy `.env.examp
 
 | Variable               | Default                        | Description                                              |
 | ---------------------- | ------------------------------ | -------------------------------------------------------- |
-| `SHOPEE_DOMAIN`        | `shopee.co.id`                 | Regional Shopee domain.                                  |
+| `SHOPEE_DOMAIN`        | `shopee.co.th`                 | Regional Shopee domain.                                  |
 | `SHOPEE_LOCALE`        | _derived from domain_          | Browser locale override.                                 |
 | `SHOPEE_TIMEZONE`      | _derived from domain_          | Browser timezone override.                               |
 | `SHOPEE_PROFILE_DIR`   | `~/.shopee-mcp/chrome-profile` | Where the saved login lives.                             |
@@ -27,13 +27,14 @@ Shopee tailors its web app to the visitor's region, so the browser's locale and 
 
 | Domain suffix | Locale  | Timezone            | Currency |
 | ------------- | ------- | ------------------- | -------- |
+| `.th`         | `th-TH` | `Asia/Bangkok`      | `THB`    |
 | `.id`         | `id-ID` | `Asia/Jakarta`      | `IDR`    |
 | `.my`         | `en-MY` | `Asia/Kuala_Lumpur` | `MYR`    |
 | `.sg`         | `en-SG` | `Asia/Singapore`    | `SGD`    |
 | `.tw`         | `zh-TW` | `Asia/Taipei`       | `TWD`    |
-| anything else | `id-ID` | `Asia/Jakarta`      | `IDR`    |
+| anything else | `th-TH` | `Asia/Bangkok`      | `THB`    |
 
-The currency is used to render prices when Shopee's response omits a per-item currency field, which the newer search card format does.
+Counts (sold, followers, ratings) use the same locale's digit grouping. The currency is used to render prices when Shopee's response omits a per-item currency field, which the newer search card format does.
 
 Set `SHOPEE_LOCALE` or `SHOPEE_TIMEZONE` to override either independently.
 
