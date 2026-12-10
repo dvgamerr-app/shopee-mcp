@@ -47,7 +47,9 @@ async function main() {
 }
 
 main().catch(async (err) => {
-  console.error('Login failed:', err);
+  // Print the message, not the error object: Bun prints an error object with a
+  // frame of its source, which in a compiled binary is pages of minified code.
+  console.error(`\n❌ Login failed: ${err instanceof Error ? err.message : String(err)}\n`);
   await closeContext().catch(() => {});
   process.exit(1);
 });
