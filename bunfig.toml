@@ -1,0 +1,4 @@
+# Run package.json scripts and bin shebangs that say `node` with Bun instead,
+# so lint, format and typecheck tools need no Node.js install.
+[run]
+bun = true

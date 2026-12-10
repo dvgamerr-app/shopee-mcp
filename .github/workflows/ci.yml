@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build & checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run format:check
+      - run: bun run typecheck
+      - run: bun run test:unit
+
+# Note: `bun run test` (test/smoke.ts) is a LIVE smoke test that needs a logged-in
+# browser session and a display, so it is not run in CI — run it locally after
+# `bun run login`. `bun run test:unit` (test/unit.ts) is offline and runs above.
