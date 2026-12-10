@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "@bintangtimurlangit/shopee-mcp",
+      "name": "@dvgamerr-app/shopee-mcp",
       "dependencies": {
         "@heretic-tech/apostate": "^0.5.1",
         "@modelcontextprotocol/sdk": "^1.29.0",

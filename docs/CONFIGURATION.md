@@ -2,7 +2,7 @@
 
 For installing the package or cloning the repo, see **[Installation](../README.md#installation)** in the README.
 
-> **Login required.** Shopee blocks anonymous requests, so this server reads public data through a saved browser session. Run `bun run login` once before use. There are no API keys — authentication is the browser session under `~/.shopee-mcp/chrome-profile`.
+> **Login required.** Shopee blocks anonymous requests, so this server reads public data through a saved browser session. Run `shopee-mcp login` once before use. There are no API keys — authentication is the browser session under `~/.shopee-mcp/chrome-profile`.
 
 ---
 
@@ -60,7 +60,7 @@ Measured on `shopee.co.id` (Sept 2026); Shopee serves each region differently �
 
 `get_product_variants` reports exact per-variant stock only when `includeStock` is set, because Shopee reveals those counts one variant at a time — each costs a separate round trip. The lookup stops on a time budget so it stays inside a 60-second timeout, reporting availability for any variants it did not reach and stating the coverage in its output. Raising your client's timeout above ~70s lets it cover more variants per call; it is off by default so the common path stays fast.
 
-A signed-out session returns the "run `bun run login`" prompt in about a second, so a slow call means work is happening, not that authentication is being retried.
+A signed-out session returns the "run `shopee-mcp login`" prompt in about a second, so a slow call means work is happening, not that authentication is being retried.
 
 ---
 
@@ -75,7 +75,7 @@ This server uses **stdio** and launches a **headed** browser, so it needs a disp
   "mcpServers": {
     "shopee": {
       "command": "xvfb-run",
-      "args": ["-a", "bun", "/absolute/path/to/shopee-mcp/src/index.ts"]
+      "args": ["-a", "/usr/local/bin/shopee-mcp"]
     }
   }
 }
@@ -87,20 +87,20 @@ This server uses **stdio** and launches a **headed** browser, so it needs a disp
 {
   "mcpServers": {
     "shopee": {
-      "command": "bun",
-      "args": ["/absolute/path/to/shopee-mcp/src/index.ts"]
+      "command": "/usr/local/bin/shopee-mcp",
+      "args": []
     }
   }
 }
 ```
 
-Use an **absolute** path to `src/index.ts`.
+Use the **absolute** path of the executable (on Windows, for example `C:\Users\<you>\AppData\Local\shopee-mcp\shopee-mcp.exe`). See [Install](../README.md#install). From a source checkout instead, the command is `bun` and the only argument is the absolute path to `src/index.ts`.
 
 ---
 
 ## Claude Code
 
-- **CLI:** `claude mcp add shopee -- xvfb-run -a bun /absolute/path/to/shopee-mcp/src/index.ts` (drop `xvfb-run -a` on a machine with a display).
+- **CLI:** `claude mcp add shopee -- xvfb-run -a /usr/local/bin/shopee-mcp` (drop `xvfb-run -a` on a machine with a display).
 - **Project scope:** `.mcp.json` in the repo root. **User scope:** `~/.claude.json`.
 - **Restart** or reload so the new server is registered.
 
@@ -117,19 +117,17 @@ Use the same **`mcpServers`** JSON as above.
 [Hermes Agent](https://github.com/NousResearch/hermes-agent) keeps MCP servers in **`~/.hermes/config.yaml`** under **`mcp_servers`** — note the snake_case key, unlike Claude's `mcpServers` — and manages them with `hermes mcp`.
 
 ```bash
-hermes mcp add shopee --env SHOPEE_DOMAIN=shopee.com.my --command bun --args /absolute/path/to/shopee-mcp/src/index.ts
+hermes mcp add shopee --env SHOPEE_DOMAIN=shopee.com.my --command /usr/local/bin/shopee-mcp
 ```
 
-`--args` must come last: it consumes everything after it. On a headless machine use `--command xvfb-run --args -a bun /absolute/path/to/shopee-mcp/src/index.ts`.
+`--args` must come last: it consumes everything after it. On a headless machine use `--command xvfb-run --args -a /usr/local/bin/shopee-mcp`.
 
 The equivalent YAML, if you'd rather edit the file directly:
 
 ```yaml
 mcp_servers:
   shopee:
-    command: bun
-    args:
-      - /absolute/path/to/shopee-mcp/src/index.ts
+    command: /usr/local/bin/shopee-mcp
     env:
       SHOPEE_DOMAIN: shopee.com.my
     enabled: true
@@ -141,4 +139,4 @@ Useful checks: `hermes mcp list` shows configured servers, and `hermes mcp test 
 
 ## Other editors
 
-Cursor, Zed, Windsurf, and any other **stdio MCP host** use the same pattern: a server whose command is `bun` (or `xvfb-run … bun`) plus the path to `src/index.ts`.
+Cursor, Zed, Windsurf, and any other **stdio MCP host** use the same pattern: a server whose command is the absolute path of the `shopee-mcp` executable (or `xvfb-run` with that path as its argument).

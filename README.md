@@ -1,9 +1,11 @@
 # shopee-mcp
 
-[![npm](https://img.shields.io/npm/v/@bintangtimurlangit/shopee-mcp?style=flat-square)](https://www.npmjs.com/package/@bintangtimurlangit/shopee-mcp)
-[![license](https://img.shields.io/github/license/bintangtimurlangit/shopee-mcp?style=flat-square)](./LICENSE)
-[![CI](https://img.shields.io/github/actions/workflow/status/bintangtimurlangit/shopee-mcp/ci.yml?branch=main&style=flat-square)](https://github.com/bintangtimurlangit/shopee-mcp/actions)
-[![GitHub Repo](https://img.shields.io/badge/GitHub-shopee--mcp-24292f?style=flat-square&logo=github)](https://github.com/bintangtimurlangit/shopee-mcp)
+[![npm](https://img.shields.io/npm/v/@dvgamerr-app/shopee-mcp?style=flat-square)](https://www.npmjs.com/package/@dvgamerr-app/shopee-mcp)
+[![license](https://img.shields.io/github/license/dvgamerr-app/shopee-mcp?style=flat-square)](./LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/dvgamerr-app/shopee-mcp/ci.yml?branch=main&style=flat-square)](https://github.com/dvgamerr-app/shopee-mcp/actions)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-shopee--mcp-24292f?style=flat-square&logo=github)](https://github.com/dvgamerr-app/shopee-mcp)
+
+Forked from [bintangtimurlangit/shopee-mcp](https://github.com/bintangtimurlangit/shopee-mcp), moved to Bun and the Apostate browser.
 
 An MCP server for **exploring Shopee** — product search, prices, reviews, shops and flash sales — from any MCP client (Claude Desktop, Claude Code, etc.). Discovery only: no seller features.
 
@@ -85,49 +87,85 @@ So this server:
 
 The browser must run **headed** (Shopee detects headless); on a server use a virtual display (`xvfb`).
 
-### From npm (recommended) — needs [Bun](https://bun.sh/) 1.2+
+## Install
+
+Pick one. The **executable** needs nothing else installed; the other two need [Bun](https://bun.sh/) 1.2+. None of them needs Node.js.
+
+### Option A: download the executable (recommended)
+
+Each [release](https://github.com/dvgamerr-app/shopee-mcp/releases) has one file per platform, built with `bun build --compile`. The same file is the server and the login.
+
+| Platform              | File                         |
+| --------------------- | ---------------------------- |
+| Windows x64           | `shopee-mcp-windows-x64.exe` |
+| Linux x64             | `shopee-mcp-linux-x64`       |
+| Linux arm64           | `shopee-mcp-linux-arm64`     |
+| macOS (Apple silicon) | `shopee-mcp-darwin-arm64`    |
+
+**Linux / macOS**: download it, make it executable and put it on your `PATH` as `shopee-mcp`:
 
 ```bash
-bun add -g @bintangtimurlangit/shopee-mcp
+# Use shopee-mcp-linux-arm64 or shopee-mcp-darwin-arm64 for the other platforms.
+curl -fL -o shopee-mcp https://github.com/dvgamerr-app/shopee-mcp/releases/latest/download/shopee-mcp-linux-x64
+chmod +x shopee-mcp
+sudo mv shopee-mcp /usr/local/bin/
 ```
 
-This puts two commands on your PATH: **`shopee-mcp`** (the server) and **`shopee-mcp login`** (one-time login; `shopee-mcp-login` also works). Or run without installing: `bunx @bintangtimurlangit/shopee-mcp`. The server runs on Bun only; Node.js is not needed.
+**Windows** (PowerShell):
 
-### Standalone executable (no Bun or Node.js needed)
-
-Each [GitHub release](https://github.com/bintangtimurlangit/shopee-mcp/releases) carries a single-file executable per platform, compiled with `bun build --compile`: `shopee-mcp-windows-x64.exe`, `shopee-mcp-linux-x64`, `shopee-mcp-linux-arm64` and `shopee-mcp-darwin-arm64` (Apple silicon). One binary is both the server and the login:
-
-```bash
-./shopee-mcp-linux-x64 login     # one-time login
-./shopee-mcp-linux-x64           # the MCP server (stdio)
+```powershell
+$dir = "$env:LOCALAPPDATA\shopee-mcp"
+New-Item -ItemType Directory -Force $dir | Out-Null
+Invoke-WebRequest https://github.com/dvgamerr-app/shopee-mcp/releases/latest/download/shopee-mcp-windows-x64.exe -OutFile "$dir\shopee-mcp.exe"
 ```
 
-In an MCP client config, point `"command"` at the binary's absolute path. Build them yourself with `bun run build` (this machine) or `bun run build all` (every platform), into `dist/`.
+Then either add that folder to your `PATH` or use the full path (`%LOCALAPPDATA%\shopee-mcp\shopee-mcp.exe`) wherever this README says `shopee-mcp`.
 
-### From source
+The files are not code-signed, so your OS may stop the first run:
+
+- **Windows:** SmartScreen or Smart App Control may block `shopee-mcp.exe`, or the Apostate browser it downloads. Allow it, or build it yourself (option B).
+- **macOS:** a file downloaded in a browser is quarantined; clear it with `xattr -d com.apple.quarantine shopee-mcp`. If macOS still kills it, sign it locally with `codesign --sign - shopee-mcp`.
+
+### Option B: build the executable yourself
 
 ```bash
-git clone https://github.com/bintangtimurlangit/shopee-mcp.git
+git clone https://github.com/dvgamerr-app/shopee-mcp.git
 cd shopee-mcp
-bun install          # no build step: Bun runs src/*.ts directly
+bun install
+bun run build        # dist/shopee-mcp-<os>-<arch>[.exe] for this machine
+bun run build all    # or every platform above, cross-compiled
 ```
+
+Copy the file from `dist/` and install it as in option A. The executable runs without Bun, so you can build on one machine and copy it to another.
+
+### Option C: Bun package
+
+```bash
+bun add -g @dvgamerr-app/shopee-mcp
+```
+
+This puts **`shopee-mcp`** on your `PATH`, as with option A. Or run it without installing: `bunx @dvgamerr-app/shopee-mcp`.
+
+To work on the code, run it from a checkout instead: `bun install`, then `bun run login` and `bun src/index.ts`. There is no build step.
+
+## Set up
 
 ### 1. Log in once
 
 Shopee blocks anonymous requests, so you sign in one time. This saves a session to `~/.shopee-mcp/chrome-profile`.
 
 ```bash
-shopee-mcp login     # global install or executable — or, from a source checkout:  bun run login
+shopee-mcp login
 ```
 
-- The first run downloads the Apostate browser (~200 MB, cached; `bunx --package @heretic-tech/apostate apostate install` fetches it ahead of time).
-- Opens a browser window — log in, then press Enter.
-- On a desktop / WSLg, the window appears normally.
-- Re-run only when the session expires.
+- The first run downloads the Apostate browser (~200 MB) and caches it.
+- A browser window opens. Log in, then press Enter in the terminal.
+- On a desktop or WSLg the window appears normally. On a machine with no display, use `xvfb-run -a shopee-mcp login`.
+- Run it again only when the session expires.
 
 ### 2. Register with your MCP client
 
-The server launches a **headed** browser, so it needs a display. On a headless machine, wrap it with `xvfb-run`.
+Point the client at the executable by its **absolute path**. The server opens a **headed** browser, so it needs a display. On a machine without one, wrap the command in `xvfb-run`.
 
 Claude Desktop / Claude Code `mcpServers` entry:
 
@@ -135,18 +173,22 @@ Claude Desktop / Claude Code `mcpServers` entry:
 {
   "mcpServers": {
     "shopee": {
-      "command": "xvfb-run",
-      "args": ["-a", "shopee-mcp"]
+      "command": "/usr/local/bin/shopee-mcp",
+      "args": []
     }
   }
 }
 ```
 
-On a machine with a real display, drop `xvfb-run`: `"command": "shopee-mcp"`, `"args": []`. From a source checkout, use `"command": "bun"`, `"args": ["/absolute/path/to/shopee-mcp/src/index.ts"]` (wrapped in `xvfb-run` on a headless box).
+- **Windows:** `"command": "C:\\Users\\<you>\\AppData\\Local\\shopee-mcp\\shopee-mcp.exe"`.
+- **No display:** `"command": "xvfb-run"`, `"args": ["-a", "/usr/local/bin/shopee-mcp"]`.
+- **From a source checkout:** `"command": "bun"`, `"args": ["/absolute/path/to/shopee-mcp/src/index.ts"]`.
+
+More clients (Claude Code CLI, Hermes, Cursor and others) are in [docs/CONFIGURATION.md](./docs/CONFIGURATION.md#mcp-configuration-all-clients).
 
 ## Configuration
 
-All optional — see `.env.example`. Copy to `.env` to override.
+All optional — see `.env.example`. Set them in the `"env"` block of your MCP client config, or in a `.env` file in the directory the server starts in.
 
 | Variable               | Default                        | Purpose                                                         |
 | ---------------------- | ------------------------------ | --------------------------------------------------------------- |
@@ -170,6 +212,7 @@ bun run typecheck
 bun run test:unit    # offline unit tests (no login/display needed)
 bun run test             # live smoke test (needs a display; use xvfb-run on servers)
 bun run dev          # bun --watch
+bun run build        # standalone executable into dist/ (build all: every platform)
 ```
 
 More detail: **[docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md)**.
@@ -178,7 +221,7 @@ More detail: **[docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md)**.
 
 | Symptom                                       | Likely cause / fix                                                                                                      |
 | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `🔒 Not signed in` / anonymous-request errors | No/expired session → run `bun run login`.                                                                               |
+| `🔒 Not signed in` / anonymous-request errors | No/expired session → run `shopee-mcp login`.                                                                            |
 | `error 90309999` or empty results             | Shopee's anti-bot gate rejected the request. Ensure you're logged in and running **headed** (or via `xvfb-run`); retry. |
 | A read returns empty for a valid product      | Shopee lazy-loads; retry, and run with `DEBUG=true` to inspect.                                                         |
 | Empty or stale results right after a change   | In-memory cache — lower `CACHE_TTL_MS` or wait for the TTL to expire.                                                   |
@@ -186,8 +229,8 @@ More detail: **[docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md)**.
 
 ## Caveats
 
-- **Login required.** Shopee blocks anonymous browsing: with no session, `get_shop_info` still works and every other tool returns a friendly "run `bun run login`" prompt.
-- **Anti-bot is a moving target.** The Apostate browser can go stale as Shopee updates detection; update `@heretic-tech/apostate` to get newer builds.
+- **Login required.** Shopee blocks anonymous browsing: with no session, `get_shop_info` still works and every other tool returns a friendly "run `shopee-mcp login`" prompt.
+- **Anti-bot is a moving target.** The Apostate browser can go stale as Shopee updates detection; newer shopee-mcp releases pick up newer Apostate builds.
 - Respect Shopee's Terms of Service. This is for personal market exploration, not scraping at scale.
 - **Regions.** Indonesia is the most tested; Malaysia, Singapore and Taiwan get the matching locale, timezone and currency automatically.
 

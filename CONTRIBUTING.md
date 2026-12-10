@@ -11,7 +11,7 @@ Thanks for helping improve this MCP server.
 ## Getting started
 
 ```bash
-git clone https://github.com/bintangtimurlangit/shopee-mcp.git
+git clone https://github.com/dvgamerr-app/shopee-mcp.git
 cd shopee-mcp
 bun install
 bun run login   # one-time: log into Shopee in the browser window (first run downloads Apostate)

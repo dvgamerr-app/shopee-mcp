@@ -1,5 +1,5 @@
 {
-  "name": "@bintangtimurlangit/shopee-mcp",
+  "name": "@dvgamerr-app/shopee-mcp",
   "version": "0.3.0",
   "description": "An MCP server for exploring Shopee — product search and prices via an authenticated browser session. Discovery only, no seller features.",
   "author": "bintangtimurlangit",
@@ -10,12 +10,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bintangtimurlangit/shopee-mcp.git"
+    "url": "git+https://github.com/dvgamerr-app/shopee-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/bintangtimurlangit/shopee-mcp/issues"
+    "url": "https://github.com/dvgamerr-app/shopee-mcp/issues"
   },
-  "homepage": "https://github.com/bintangtimurlangit/shopee-mcp#readme",
+  "homepage": "https://github.com/dvgamerr-app/shopee-mcp#readme",
   "bin": {
     "shopee-mcp": "src/cli.ts",
     "shopee-mcp-login": "src/login.ts"

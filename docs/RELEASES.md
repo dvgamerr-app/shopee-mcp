@@ -14,10 +14,10 @@ Commit messages follow **[Conventional Commits](https://www.conventionalcommits.
 
 ## npm dist-tags
 
-| Tag      | Typical use                                                          |
-| -------- | -------------------------------------------------------------------- |
-| `latest` | Default stable install: `npm install @bintangtimurlangit/shopee-mcp` |
-| `beta`   | Optional prereleases: `npm publish --tag beta` with `X.Y.Z-beta.N`   |
+| Tag      | Typical use                                                        |
+| -------- | ------------------------------------------------------------------ |
+| `latest` | Default stable install: `npm install @dvgamerr-app/shopee-mcp`     |
+| `beta`   | Optional prereleases: `npm publish --tag beta` with `X.Y.Z-beta.N` |
 
 Scoped packages use **`"publishConfig": { "access": "public" }`**.
 

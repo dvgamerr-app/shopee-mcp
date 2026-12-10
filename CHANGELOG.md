@@ -9,7 +9,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 ### Changed
 
 - **Browser: CloakBrowser → [Apostate](https://github.com/heretic-tech/apostate).** The server now launches `@heretic-tech/apostate` (free, no license key) through Patchright. The browser downloads on first launch instead of at install time. The fingerprint (user agent, screen, window size) now comes from an Apostate Windows persona saved in the profile. If an existing session stops working, run `shopee-mcp-login` again.
-- **Runtime: Node.js → [Bun](https://bun.sh/) 1.2+.** The server and login run on Bun only, straight from the TypeScript in `src/` (no build step, no `build/` in the package). Install with `bun add -g @bintangtimurlangit/shopee-mcp` or run `bunx @bintangtimurlangit/shopee-mcp`; MCP configs that ran `node …/build/index.js` must now run `bun …/src/index.ts`. `.env` is loaded by Bun itself (`dotenv` removed), tests use `bun test`, and the lockfile is `bun.lock`.
+- **Runtime: Node.js → [Bun](https://bun.sh/) 1.2+.** The server and login run on Bun only, straight from the TypeScript in `src/` (no build step, no `build/` in the package). Install with `bun add -g @dvgamerr-app/shopee-mcp` or run `bunx @dvgamerr-app/shopee-mcp`; MCP configs that ran `node …/build/index.js` must now run `bun …/src/index.ts`. `.env` is loaded by Bun itself (`dotenv` removed), tests use `bun test`, and the lockfile is `bun.lock`.
+- **Package and repository moved to `dvgamerr-app`.** The package is now `@dvgamerr-app/shopee-mcp` at [dvgamerr-app/shopee-mcp](https://github.com/dvgamerr-app/shopee-mcp), forked from [bintangtimurlangit/shopee-mcp](https://github.com/bintangtimurlangit/shopee-mcp), where releases up to 0.3.0 and their tags remain.
 
 ### Added
 
@@ -79,7 +80,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 - **2 tools:** `search_products` (keyword search with sorting & pagination) and `get_product_detail` (price, discount, brand, condition, rating, review/sold counts, stock, location, description).
 - In-memory read cache and a persistent browser profile under `~/.shopee-mcp/`.
 
-[Unreleased]: https://github.com/bintangtimurlangit/shopee-mcp/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/dvgamerr-app/shopee-mcp/commits/main
 [0.3.0]: https://github.com/bintangtimurlangit/shopee-mcp/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/bintangtimurlangit/shopee-mcp/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/bintangtimurlangit/shopee-mcp/compare/v0.1.0...v0.1.1
