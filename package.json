@@ -61,7 +61,7 @@
   "dependencies": {
     "@heretic-tech/apostate": "^0.5.1",
     "@modelcontextprotocol/sdk": "^1.29.0",
-    "patchright": "^1.65.2",
+    "patchright": "^1.66.1",
     "zod": "^3.25.76"
   },
   "devDependencies": {
