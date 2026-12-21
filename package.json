@@ -72,7 +72,7 @@
     "eslint-config-prettier": "^10.1.8",
     "husky": "^9.1.7",
     "lint-staged": "^17.1.0",
-    "prettier": "^3.4.2",
+    "prettier": "^3.10.3",
     "typescript": "^5.9.0",
     "typescript-eslint": "^8.65.0",
     "@types/bun": "^1.4.5"
